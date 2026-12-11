@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengeluaran Iuran Agustusan - Perumahan</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <h2>Kas Perumahan</h2>
+    <a href="../index.html" class="nav-link">Dashboard</a>
+    <div class="nav-group">
+      <button type="button" class="nav-link nav-toggle" aria-expanded="false">
+        <span>Kas Bulanan</span>
+        <span class="chevron">▾</span>
+      </button>
+      <div class="submenu">
+        <a href="../KAS/kas.html" class="nav-sublink">Input Kas</a>
+        <a href="../KAS/hasil-kas.html" class="nav-sublink">Hasil Kas</a>
+        <a href="../KAS/pengeluaran.html" class="nav-sublink">Pengeluaran</a>
+      </div>
+    </div>
+    <div class="nav-group">
+      <button type="button" class="nav-link nav-toggle" aria-expanded="false">
+        <span>Iuran Sampah</span>
+        <span class="chevron">▾</span>
+      </button>
+      <div class="submenu">
+        <a href="../SAMPAH/sampah.html" class="nav-sublink">Input Sampah</a>
+        <a href="../SAMPAH/hasil-sampah.html" class="nav-sublink">Hasil Sampah</a>
+        <a href="../SAMPAH/pengeluaran-sampah.html" class="nav-sublink">Pengeluaran</a>
+      </div>
+    </div>
+    <div class="nav-group open">
+      <button type="button" class="nav-link active nav-toggle" aria-expanded="true">
+        <span>Iuran Agustusan</span>
+        <span class="chevron">▾</span>
+      </button>
+      <div class="submenu">
+        <a href="agustusan.html" class="nav-sublink">Input Agustusan</a>
+        <a href="hasil-agustusan.html" class="nav-sublink">Hasil Agustusan</a>
+        <a href="pengeluaran-agustusan.html" class="nav-sublink active">Pengeluaran</a>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="header">
+      <h1>Iuran Agustusan - Pengeluaran</h1>
+      <button onclick="window.print()" class="btn btn-success no-print">Cetak / Simpan PDF</button>
+    </div>
+
+    <div class="card no-print">
+      <h3 id="formPengeluaranTitle">Input Pengeluaran Agustusan</h3>
+      <form id="pengeluaranForm" class="form-grid" data-storage-key="data_pengeluaran_agustusan" data-report-prefix="Laporan Pengeluaran Agustusan">
+        <input type="hidden" id="editPengeluaranIndex" value="-1">
+        <div class="form-group">
+          <label for="tanggalPengeluaran">Tanggal</label>
+          <input type="date" id="tanggalPengeluaran" required>
+        </div>
+        <div class="form-group">
+          <label for="kategoriPengeluaran">Kategori</label>
+          <select id="kategoriPengeluaran" required>
+            <option value="Lomba & Hadiah">Lomba &amp; Hadiah</option>
+            <option value="Dekorasi & Bendera">Dekorasi &amp; Bendera</option>
+            <option value="Konsumsi Acara">Konsumsi Acara</option>
+            <option value="Panggung & Sound System">Panggung &amp; Sound System</option>
+            <option value="Operasional Panitia">Operasional Panitia</option>
+            <option value="Lainnya">Lainnya</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="keteranganPengeluaran">Keterangan</label>
+          <input type="text" id="keteranganPengeluaran" placeholder="Contoh: Hadiah lomba anak" required>
+        </div>
+        <div class="form-group">
+          <label for="nominalPengeluaran">Nominal (Rp)</label>
+          <input type="number" id="nominalPengeluaran" min="1" placeholder="100000" required>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button type="submit" class="btn btn-primary" id="submitPengeluaranBtn">Simpan Pengeluaran</button>
+          <button type="button" class="btn btn-warning" id="cancelPengeluaranBtn" style="display: none; padding: 10px 14px; font-size: 0.9rem;">Batal</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
+        <div>
+          <h3 id="judulTabelPengeluaran" style="margin-bottom: 6px; font-size: 1.1rem; color: var(--text-dark);">
+            Laporan Pengeluaran Agustusan
+          </h3>
+          <span id="totalPengeluaranPeriode" class="summary-pill expense">Total: Rp 0</span>
+        </div>
+
+        <div class="filter-group no-print">
+          <div class="form-group" style="min-width: 170px;">
+            <select id="filterBulanPengeluaran" aria-label="Filter Bulan Pengeluaran">
+              <option value="Januari">Januari</option>
+              <option value="Februari">Februari</option>
+              <option value="Maret">Maret</option>
+              <option value="April">April</option>
+              <option value="Mei">Mei</option>
+              <option value="Juni">Juni</option>
+              <option value="Juli">Juli</option>
+              <option value="Agustus">Agustus</option>
+              <option value="September">September</option>
+              <option value="Oktober">Oktober</option>
+              <option value="November">November</option>
+              <option value="Desember">Desember</option>
+              <option value="Semua">Semua Bulan</option>
+            </select>
+          </div>
+          <div class="form-group" style="min-width: 140px;">
+            <select id="filterTahunPengeluaran" aria-label="Filter Tahun Pengeluaran"></select>
+          </div>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Tanggal</th>
+            <th>Kategori</th>
+            <th>Keterangan</th>
+            <th>Nominal</th>
+            <th class="no-print">Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="pengeluaranTableBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="../js/nav.js"></script>
+  <script src="../js/kas-shared.js"></script>
+  <script src="../js/pengeluaran.js"></script>
+</body>
+</html>
