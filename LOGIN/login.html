@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Dashboard Kas Perumahan</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="login-page">
+  <main class="login-wrapper">
+    <section class="login-card">
+      <div class="login-brand">
+        <div class="login-emblem" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 10.5L12 3l9 7.5V21H3V10.5z"/>
+            <path d="M9 21v-6h6v6"/>
+          </svg>
+        </div>
+        <h1>Kas Perumahan</h1>
+        <p>Silakan masuk untuk mengakses dashboard keuangan</p>
+      </div>
+
+      <form id="loginForm" class="login-form">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" placeholder="Masukkan username" autocomplete="username" required autofocus>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="password-field">
+            <input type="password" id="password" placeholder="Masukkan password" autocomplete="current-password" required>
+            <button type="button" id="togglePassword" class="toggle-password-btn" aria-label="Tampilkan atau sembunyikan password">
+              <svg id="eyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="loginError" class="login-error" role="alert" style="display: none;"></div>
+
+        <button type="submit" class="btn btn-primary login-submit">Masuk ke Dashboard</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="../js/login.js"></script>
+</body>
+</html>

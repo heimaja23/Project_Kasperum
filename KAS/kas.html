@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Input Kas - Perumahan</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/auth.js" data-login="../LOGIN/login.html"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <h2>Kas Perumahan</h2>
+    <a href="../index.html" class="nav-link">Dashboard</a>
+    <div class="nav-group open">
+      <button type="button" class="nav-link active nav-toggle" aria-expanded="true">
+        <span>Kas Bulanan</span>
+        <span class="chevron">▾</span>
+      </button>
+      <div class="submenu">
+        <a href="kas.html" class="nav-sublink active">Input Kas</a>
+        <a href="hasil-kas.html" class="nav-sublink">Hasil Kas</a>
+        <a href="pengeluaran.html" class="nav-sublink">Pengeluaran</a>
+      </div>
+    </div>
+    <div class="nav-group">
+      <button type="button" class="nav-link nav-toggle" aria-expanded="false">
+        <span>Iuran Sampah</span>
+        <span class="chevron">▾</span>
+      </button>
+      <div class="submenu">
+        <a href="../SAMPAH/sampah.html" class="nav-sublink">Input Sampah</a>
+        <a href="../SAMPAH/hasil-sampah.html" class="nav-sublink">Hasil Sampah</a>
+        <a href="../SAMPAH/pengeluaran-sampah.html" class="nav-sublink">Pengeluaran</a>
+      </div>
+    </div>
+    <div class="nav-group">
+      <button type="button" class="nav-link nav-toggle" aria-expanded="false">
+        <span>Iuran Agustusan</span>
+        <span class="chevron">▾</span>
+      </button>
+      <div class="submenu">
+        <a href="../AGUSTUSAN/agustusan.html" class="nav-sublink">Input Agustusan</a>
+        <a href="../AGUSTUSAN/hasil-agustusan.html" class="nav-sublink">Hasil Agustusan</a>
+        <a href="../AGUSTUSAN/pengeluaran-agustusan.html" class="nav-sublink">Pengeluaran</a>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="header">
+      <h1>Data Kas Bulanan - Input Kas</h1>
+      <a href="hasil-kas.html" class="btn btn-success no-print" style="text-decoration: none;">Lihat Hasil Kas</a>
+    </div>
+
+    <div class="card">
+      <h3 id="formTitle">Input Data Kas</h3>
+      <form id="kasForm" class="form-grid">
+        <input type="hidden" id="editIndex" value="-1">
+        <div class="form-group">
+          <label for="noRumah">No. Rumah</label>
+          <input type="text" id="noRumah" placeholder="Contoh: A-12" required>
+        </div>
+        <div class="form-group">
+          <label for="namaWarga">Nama Warga</label>
+          <input type="text" id="namaWarga" placeholder="Nama Kepala Keluarga" required>
+        </div>
+        <div class="form-group">
+          <label for="bulanKas">Bulan</label>
+          <select id="bulanKas" required>
+            <option value="Januari">Januari</option>
+            <option value="Februari">Februari</option>
+            <option value="Maret">Maret</option>
+            <option value="April">April</option>
+            <option value="Mei">Mei</option>
+            <option value="Juni">Juni</option>
+            <option value="Juli">Juli</option>
+            <option value="Agustus">Agustus</option>
+            <option value="September">September</option>
+            <option value="Oktober">Oktober</option>
+            <option value="November">November</option>
+            <option value="Desember">Desember</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="tahunKas">Tahun</label>
+          <input type="number" id="tahunKas" min="2000" max="2100" required>
+        </div>
+        <div class="form-group">
+          <label for="nominalKas">Iuran Pasti (Rp)</label>
+          <input type="number" id="nominalKas" value="5000" class="input-readonly" readonly required>
+        </div>
+        <div class="form-group">
+          <label for="statusKas">Status</label>
+          <select id="statusKas" required>
+            <option value="Lunas">Lunas</option>
+            <option value="Belum">Belum</option>
+          </select>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button type="submit" class="btn btn-primary" id="submitBtn">Simpan Data</button>
+          <button type="button" class="btn btn-warning" id="cancelEditBtn" style="display: none; padding: 10px 14px; font-size: 0.9rem;">Batal</button>
+        </div>
+      </form>
+      <p id="kasFormFeedback" style="display: none; margin-top: 12px; font-size: 0.9rem; color: #166534; font-weight: 600;"></p>
+    </div>
+  </main>
+
+  <script src="../js/nav.js"></script>
+  <script src="../js/kas-shared.js"></script>
+  <script src="../js/kas.js"></script>
+</body>
+</html>
