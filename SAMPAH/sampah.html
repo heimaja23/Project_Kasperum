@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Input Iuran Sampah - Perumahan</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <h2>Kas Perumahan</h2>
+    <a href="../index.html" class="nav-link">Dashboard</a>
+    <div class="nav-group">
+      <button type="button" class="nav-link nav-toggle" aria-expanded="false">
+        <span>Kas Bulanan</span>
+        <span class="chevron">▾</span>
+      </button>
+      <div class="submenu">
+        <a href="../KAS/kas.html" class="nav-sublink">Input Kas</a>
+        <a href="../KAS/hasil-kas.html" class="nav-sublink">Hasil Kas</a>
+        <a href="../KAS/pengeluaran.html" class="nav-sublink">Pengeluaran</a>
+      </div>
+    </div>
+    <div class="nav-group open">
+      <button type="button" class="nav-link active nav-toggle" aria-expanded="true">
+        <span>Iuran Sampah</span>
+        <span class="chevron">▾</span>
+      </button>
+      <div class="submenu">
+        <a href="sampah.html" class="nav-sublink active">Input Sampah</a>
+        <a href="hasil-sampah.html" class="nav-sublink">Hasil Sampah</a>
+        <a href="pengeluaran-sampah.html" class="nav-sublink">Pengeluaran</a>
+      </div>
+    </div>
+    <div class="nav-group">
+      <button type="button" class="nav-link nav-toggle" aria-expanded="false">
+        <span>Iuran Agustusan</span>
+        <span class="chevron">▾</span>
+      </button>
+      <div class="submenu">
+        <a href="../AGUSTUSAN/agustusan.html" class="nav-sublink">Input Agustusan</a>
+        <a href="../AGUSTUSAN/hasil-agustusan.html" class="nav-sublink">Hasil Agustusan</a>
+        <a href="../AGUSTUSAN/pengeluaran-agustusan.html" class="nav-sublink">Pengeluaran</a>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="header">
+      <h1>Iuran Sampah - Input Iuran</h1>
+      <a href="hasil-sampah.html" class="btn btn-success no-print" style="text-decoration: none;">Lihat Hasil Sampah</a>
+    </div>
+
+    <div class="card">
+      <h3 id="formTitle">Input Iuran Sampah</h3>
+      <form id="sampahForm" class="form-grid">
+        <input type="hidden" id="editIndex" value="-1">
+        <div class="form-group">
+          <label for="noRumah">No. Rumah</label>
+          <input type="text" id="noRumah" placeholder="Contoh: A-12" required>
+        </div>
+        <div class="form-group">
+          <label for="namaWarga">Nama Warga</label>
+          <input type="text" id="namaWarga" placeholder="Nama Kepala Keluarga" required>
+        </div>
+        <div class="form-group">
+          <label for="nominal">Iuran Pasti (Rp)</label>
+          <input type="number" id="nominal" value="25000" class="input-readonly" readonly required>
+        </div>
+        <div class="form-group">
+          <label for="tanggal">Tanggal Bayar</label>
+          <input type="date" id="tanggal" required>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button type="submit" class="btn btn-primary" id="submitBtn">Simpan Data</button>
+          <button type="button" class="btn btn-warning" id="cancelEditBtn" style="display: none; padding: 10px 14px; font-size: 0.9rem;">Batal</button>
+        </div>
+      </form>
+      <p id="sampahFormFeedback" style="display: none; margin-top: 12px; font-size: 0.9rem; color: #166534; font-weight: 600;"></p>
+    </div>
+  </main>
+
+  <script src="../js/nav.js"></script>
+  <script src="../js/kas-shared.js"></script>
+  <script src="../js/sampah.js"></script>
+</body>
+</html>
